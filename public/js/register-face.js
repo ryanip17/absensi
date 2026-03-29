@@ -6,14 +6,14 @@
 const token = localStorage.getItem('token');
 if (!token) { window.location.href = '/'; }
 
-const AUTO_THRESHOLD   = 0.85;
-const AUTO_HOLD_FRAMES = 10;   // 10 × 200ms = 2 seconds
+const AUTO_THRESHOLD  = 0.85;
+const SAMPLES_NEEDED  = 5;
 
-let stream         = null;
-let detectionLoop  = null;
-let lastDescriptor = null;
-let stableFrames   = 0;
-let capturing      = false;
+let stream           = null;
+let detectionLoop    = null;
+let lastDescriptor   = null;
+let collectedSamples = [];
+let capturing        = false;
 
 const alertEl    = document.getElementById('alert');
 const videoEl    = document.getElementById('video');
@@ -55,19 +55,18 @@ function startLoop() {
 
     if (result && result.detection.score >= AUTO_THRESHOLD) {
       lastDescriptor = result.descriptor;
-      stableFrames++;
+      collectedSamples.push(Array.from(result.descriptor));
       captureBtn.disabled = false;
 
-      const remaining = AUTO_HOLD_FRAMES - stableFrames;
+      const remaining = SAMPLES_NEEDED - collectedSamples.length;
       if (remaining > 0) {
-        const secs = ((remaining * 200) / 1000).toFixed(1);
-        setStatus(`Wajah terdeteksi ${(result.detection.score * 100).toFixed(0)}% — menyimpan dalam ${secs}s…`, 'ok');
+        setStatus(`Mengumpulkan sampel wajah… ${collectedSamples.length}/${SAMPLES_NEEDED} (${(result.detection.score * 100).toFixed(0)}%)`, 'ok');
       } else {
         clearInterval(detectionLoop);
-        saveFace(lastDescriptor);
+        saveFace(averageDescriptors(collectedSamples));
       }
     } else {
-      stableFrames = 0;
+      collectedSamples = [];
       captureBtn.disabled = true;
       if (result) {
         setStatus(`Confidence terlalu rendah (${(result.detection.score * 100).toFixed(0)}%) — coba lebih dekat / cahaya lebih terang`, 'warning');
@@ -119,9 +118,20 @@ async function saveFace(descriptor) {
   }
 }
 
+function averageDescriptors(samples) {
+  const avg = new Array(128).fill(0);
+  for (const desc of samples) {
+    for (let i = 0; i < 128; i++) avg[i] += desc[i];
+  }
+  return avg.map(v => v / samples.length);
+}
+
 // Manual fallback
 captureBtn.addEventListener('click', () => {
   if (!lastDescriptor || capturing) return;
   clearInterval(detectionLoop);
-  saveFace(lastDescriptor);
+  const desc = collectedSamples.length > 0
+    ? averageDescriptors(collectedSamples)
+    : Array.from(lastDescriptor);
+  saveFace(desc);
 });

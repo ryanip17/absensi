@@ -3,15 +3,15 @@
  * Auto-captures when confidence >= AUTO_THRESHOLD for AUTO_HOLD_FRAMES consecutive frames.
  */
 
-const AUTO_THRESHOLD  = 0.85;   // minimum confidence to start countdown
-const AUTO_HOLD_FRAMES = 10;    // frames at 200 ms = 2 seconds
+const AUTO_THRESHOLD  = 0.85;   // minimum confidence to collect sample
+const SAMPLES_NEEDED  = 5;      // number of samples to average for better accuracy
 
 // ── State ─────────────────────────────────────────────────────────────────────
 let stream          = null;
 let detectionLoop   = null;
 let lastDescriptor  = null;
 let authToken       = null;
-let stableFrames    = 0;        // consecutive high-confidence frames
+let collectedSamples = [];      // array of descriptors collected
 let capturing       = false;    // prevent double-capture
 
 // ── DOM references ─────────────────────────────────────────────────────────────
@@ -110,21 +110,19 @@ function startDetectionLoop() {
 
     if (result && result.detection.score >= AUTO_THRESHOLD) {
       lastDescriptor = result.descriptor;
-      stableFrames++;
+      collectedSamples.push(Array.from(result.descriptor));
       captureBtn.disabled = false;
 
-      const remaining = AUTO_HOLD_FRAMES - stableFrames;
+      const remaining = SAMPLES_NEEDED - collectedSamples.length;
       if (remaining > 0) {
-        const secs = ((remaining * 200) / 1000).toFixed(1);
-        setStatus(`Wajah terdeteksi ${(result.detection.score * 100).toFixed(0)}% — menyimpan dalam ${secs}s…`, 'ok');
+        setStatus(`Mengumpulkan sampel wajah… ${collectedSamples.length}/${SAMPLES_NEEDED} (${(result.detection.score * 100).toFixed(0)}%)`, 'ok');
       } else {
-        // Auto-capture threshold reached
         clearInterval(detectionLoop);
-        saveFace(lastDescriptor);
+        saveFace(averageDescriptors(collectedSamples));
       }
     } else {
-      // Reset counter if face lost or confidence too low
-      stableFrames = 0;
+      // Reset jika wajah hilang atau confidence rendah
+      collectedSamples = [];
       captureBtn.disabled = true;
 
       if (result) {
@@ -179,11 +177,23 @@ async function saveFace(descriptor) {
   }
 }
 
+// ── Average multiple descriptors for better accuracy ─────────────────────────
+function averageDescriptors(samples) {
+  const avg = new Array(128).fill(0);
+  for (const desc of samples) {
+    for (let i = 0; i < 128; i++) avg[i] += desc[i];
+  }
+  return avg.map(v => v / samples.length);
+}
+
 // Manual capture button (backup)
 captureBtn.addEventListener('click', () => {
   if (!lastDescriptor || capturing) return;
   clearInterval(detectionLoop);
-  saveFace(lastDescriptor);
+  const desc = collectedSamples.length > 0
+    ? averageDescriptors(collectedSamples)
+    : Array.from(lastDescriptor);
+  saveFace(desc);
 });
 
 skipBtn.addEventListener('click', () => {
