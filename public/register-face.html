@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Attendance — Register Face</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="#4f46e5"/>
+        <path d="M24 14C20.686 14 18 16.686 18 20s2.686 6 6 6 6-2.686 6-6-2.686-6-6-6zm0 16c-5.523 0-10 2.239-10 5v1h20v-1c0-2.761-4.477-5-10-5z" fill="white"/>
+      </svg>
+      Face Attendance
+    </div>
+    <div class="nav-links">
+      <a href="/dashboard.html">← Back to Dashboard</a>
+    </div>
+  </nav>
+
+  <main class="page-container">
+    <div class="card camera-card">
+      <div class="card-header">
+        <h2>Register / Update Face Profile</h2>
+        <p>Position your face within the frame, then click <strong>Capture &amp; Save</strong>.</p>
+      </div>
+
+      <div id="alert" class="alert hidden"></div>
+
+      <div class="camera-wrapper">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+        <div id="faceStatus" class="face-status">Initialising camera…</div>
+      </div>
+
+      <div class="camera-actions">
+        <button id="captureBtn" class="btn btn-primary" disabled>
+          Capture &amp; Save Face
+        </button>
+        <a href="/dashboard.html" class="btn btn-outline">Cancel</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="/js/faceUtils.js"></script>
+  <script src="/js/register-face.js"></script>
+</body>
+</html>

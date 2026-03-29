@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Attendance — Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="#4f46e5"/>
+        <path d="M24 14C20.686 14 18 16.686 18 20s2.686 6 6 6 6-2.686 6-6-2.686-6-6-6zm0 16c-5.523 0-10 2.239-10 5v1h20v-1c0-2.761-4.477-5-10-5z" fill="white"/>
+      </svg>
+      Face Attendance
+    </div>
+    <div class="nav-links">
+      <span id="navUser" class="nav-user"></span>
+      <a href="/attendance.html" class="btn btn-primary btn-sm">Mark Attendance</a>
+      <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+    </div>
+  </nav>
+
+  <main class="page-container">
+
+    <!-- Profile card -->
+    <div class="card profile-card">
+      <div class="profile-avatar" id="profileInitials"></div>
+      <div class="profile-info">
+        <h3 id="profileName">Loading…</h3>
+        <p  id="profileEmail"></p>
+        <span id="profileFaceBadge" class="badge badge-warning">No face profile</span>
+      </div>
+      <div class="profile-actions">
+        <a href="/register-face.html" class="btn btn-outline btn-sm" id="faceRegisterLink">
+          Register Face
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number" id="statToday">—</div>
+        <div class="stat-label">Today's Records</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statTotal">—</div>
+        <div class="stat-label">Total Records</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statLastSeen">—</div>
+        <div class="stat-label">Last Activity</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card">
+      <div class="card-header row-flex">
+        <h2>Attendance Logs</h2>
+        <div class="filter-row">
+          <input type="date" id="filterDate" class="input-sm" />
+          <button id="applyFilter" class="btn btn-primary btn-sm">Filter</button>
+          <button id="clearFilter" class="btn btn-outline btn-sm">Clear</button>
+        </div>
+      </div>
+
+      <div id="tableAlert" class="alert hidden"></div>
+
+      <div class="table-wrapper">
+        <table class="data-table" id="logsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Date</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="logsBody">
+            <tr><td colspan="5" class="text-center text-muted">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </main>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

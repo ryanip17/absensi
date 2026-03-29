@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Attendance — Register</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-card wide">
+    <div class="auth-logo">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="#4f46e5"/>
+        <path d="M24 14C20.686 14 18 16.686 18 20s2.686 6 6 6 6-2.686 6-6-2.686-6-6-6zm0 16c-5.523 0-10 2.239-10 5v1h20v-1c0-2.761-4.477-5-10-5z" fill="white"/>
+      </svg>
+      <h1>Create Account</h1>
+      <p>Step 1: Fill in your details &nbsp;·&nbsp; Step 2: Register your face</p>
+    </div>
+
+    <div id="alert" class="alert hidden"></div>
+
+    <!-- ── Step 1: User info ─────────────────────────────────────── -->
+    <div id="step1">
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <input type="text" id="name" placeholder="John Doe" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password <small>(min 6 chars)</small></label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="registerBtn">
+          Create Account
+        </button>
+      </form>
+      <div class="auth-footer">Already have an account? <a href="/">Sign in</a></div>
+    </div>
+
+    <!-- ── Step 2: Face registration ────────────────────────────── -->
+    <div id="step2" class="hidden">
+      <p class="step-info">
+        Account created! Now register your face so the system can identify you.
+      </p>
+
+      <div class="camera-wrapper">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+        <div id="faceStatus" class="face-status">Initialising camera…</div>
+      </div>
+
+      <div class="camera-actions">
+        <button id="captureBtn" class="btn btn-primary" disabled>
+          Capture &amp; Save Face
+        </button>
+        <button id="skipBtn" class="btn btn-outline">
+          Skip (do later from Dashboard)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- face-api.js from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="/js/faceUtils.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>

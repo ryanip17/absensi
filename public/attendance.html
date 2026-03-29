@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Attendance — Mark Attendance</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="#4f46e5"/>
+        <path d="M24 14C20.686 14 18 16.686 18 20s2.686 6 6 6 6-2.686 6-6-2.686-6-6-6zm0 16c-5.523 0-10 2.239-10 5v1h20v-1c0-2.761-4.477-5-10-5z" fill="white"/>
+      </svg>
+      Face Attendance
+    </div>
+    <div class="nav-links">
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/" id="authLink">Login</a>
+    </div>
+  </nav>
+
+  <main class="page-container">
+    <div class="card camera-card">
+      <div class="card-header">
+        <h2>Mark Attendance</h2>
+        <p>Look at the camera — the system will recognise your face automatically.</p>
+      </div>
+
+      <div id="alert" class="alert hidden"></div>
+
+      <!-- Type selector -->
+      <div class="type-toggle">
+        <button id="btnCheckIn"  class="btn btn-primary active-type">Check In</button>
+        <button id="btnCheckOut" class="btn btn-outline">Check Out</button>
+      </div>
+
+      <!-- Camera -->
+      <div class="camera-wrapper">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+        <div id="faceStatus" class="face-status">Initialising models…</div>
+      </div>
+
+      <button id="markBtn" class="btn btn-success btn-full mt-1" disabled>
+        Mark Attendance
+      </button>
+    </div>
+
+    <!-- Result card (shown after marking) -->
+    <div id="resultCard" class="card result-card hidden">
+      <div id="resultIcon" class="result-icon"></div>
+      <h3 id="resultTitle"></h3>
+      <p id="resultBody"></p>
+      <button onclick="location.reload()" class="btn btn-outline mt-1">Mark Another</button>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="/js/faceUtils.js"></script>
+  <script src="/js/attendance.js"></script>
+</body>
+</html>
