@@ -11,6 +11,9 @@ const attendanceRoutes = require('./routes/attendance');
 const app  = express();
 const PORT = process.env.PORT || 3000;
 
+// Trust Railway/proxy X-Forwarded-For headers
+app.set('trust proxy', 1);
+
 // ── Middleware ────────────────────────────────────────────────────────────────
 app.use(cors());
 app.use(express.json({ limit: '5mb' }));

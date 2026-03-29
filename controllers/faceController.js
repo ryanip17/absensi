@@ -67,7 +67,10 @@ exports.recognizeFace = async (req, res) => {
     let bestDistance = Infinity;
 
     for (const row of rows) {
-      const stored   = JSON.parse(row.descriptor);
+      // mysql2 may auto-parse JSON columns; handle both string and array
+      const stored   = Array.isArray(row.descriptor)
+        ? row.descriptor
+        : JSON.parse(row.descriptor);
       const distance = euclideanDistance(descriptor, stored);
 
       if (distance < bestDistance) {
